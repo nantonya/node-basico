@@ -1,6 +1,6 @@
 const { Model, DataTypes, Sequelize } = require('sequelize');
 
-const { CATEGORY_TABLE } = require('./category.model');
+const { CATALOG_TABLE } = require('./catalog.model');
 
 const PRODUCT_TABLE = 'products';
 
@@ -33,12 +33,12 @@ const ProductSchema = {
     field: 'created_at',
     defaultValue: Sequelize.NOW,
   },
-  categoryId: {
-    field: 'category_id',
+  catalogId: {
+    field: 'catalog_id',
     allowNull: false,
     type: DataTypes.INTEGER,
     references: {
-      model: CATEGORY_TABLE,
+      model: CATALOG_TABLE,
       key: 'id'
     },
     onUpdate: 'CASCADE',
@@ -50,7 +50,7 @@ const ProductSchema = {
 class Product extends Model {
 
   static associate(models) {
-    this.belongsTo(models.Category, { as: 'category' });
+    this.belongsTo(models.Catalog, { as: 'catalog' });
   }
 
   static config(sequelize) {

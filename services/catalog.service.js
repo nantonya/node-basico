@@ -1,26 +1,26 @@
 const boom = require('@hapi/boom');
 
-const { models }= require('./../libs/sequelize');
+const { models }= require('../libs/sequelize');
 
-class CategoryService {
+class CatalogService {
 
   constructor(){
   }
   async create(data) {
-    const newCategory = await models.Category.create(data);
+    const newCategory = await models.Catalog.create(data);
     return newCategory;
   }
 
   async find() {
-    const categories = await models.Category.findAll();
+    const categories = await models.Catalog.findAll();
     return categories;
   }
 
   async findOne(id) {
-    const category = await models.Category.findByPk(id, {
+    const Catalog = await models.Catalog.findByPk(id, {
       include: ['products']
     });
-    return category;
+    return Catalog;
   }
 
   async update(id, changes) {
@@ -36,4 +36,4 @@ class CategoryService {
 
 }
 
-module.exports = CategoryService;
+module.exports = CatalogService;

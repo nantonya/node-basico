@@ -5,7 +5,7 @@ const name = Joi.string().min(3).max(15);
 const price = Joi.number().integer().min(10);
 const description = Joi.string().min(10);
 const image = Joi.string().uri();
-const categoryId = Joi.number().integer();
+const catalogId = Joi.number().integer();
 
 const price_min = Joi.number().integer();
 const price_max = Joi.number().integer();
@@ -18,7 +18,7 @@ const createProductSchema = Joi.object({
   price: price.required(),
   description: description.required(),
   image: image.required(),
-  categoryId: categoryId.required(),
+  catalogId: catalogId.required(),
 });
 
 const updateProductSchema = Joi.object({
@@ -26,7 +26,7 @@ const updateProductSchema = Joi.object({
   price: price,
   image: image,
   description: description,
-  categoryId
+  catalogId
 });
 
 const getProductSchema = Joi.object({

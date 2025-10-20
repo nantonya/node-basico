@@ -31,7 +31,7 @@ class ProductsService {
 
   async find(query) {
     const options = {
-      include: ['category'],
+      include: ['Catalog'],
       where: {}
     }
     const { limit, offset } = query;

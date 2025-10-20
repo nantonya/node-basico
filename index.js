@@ -22,11 +22,7 @@ const options = {
 app.use(cors(options));
 
 app.get('/', (req, res) => {
-  res.send('Hola mi server en express');
-});
-
-app.get('/nueva-ruta', (req, res) => {
-  res.send('Hola, soy una nueva ruta');
+  res.send('Servicio de Backend Tienda de Manaco');
 });
 
 routerApi(app);
@@ -38,5 +34,5 @@ app.use(errorHandler);
 
 
 app.listen(port, () => {
-  console.log('Mi port' +  port);
+  console.log('Puerto Backend ' +  port);
 });
